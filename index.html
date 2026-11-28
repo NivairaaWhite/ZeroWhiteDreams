@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A creative studio exploring stories, games, AI, and digital experiences.">
+<meta property="og:title" content="Zero White Dreams">
+<meta property="og:description" content="A creative studio exploring stories, games, AI, and digital experiences.">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Zero White Dreams</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: sticky glass bar / hero (words left, 21-star orrery right) / six gem-coded halls of links / quiet footer */
+:root{
+  /* Pearl (light): an engraved star atlas on porcelain */
+  --bg:#f4f5f8; --bg2:#ffffff; --ink:#11162a; --muted:#545d76; --line:rgba(17,22,42,.11);
+  --gold:#7a5a1a; --goldline:rgba(122,90,26,.30); --glass:rgba(255,255,255,.72); --card:rgba(255,255,255,.78);
+  --shadow:0 28px 60px -34px rgba(34,44,90,.38);
+  --foil:linear-gradient(105deg,#6d4f14 0%,#a9853b 22%,#5f6a8c 45%,#96732c 68%,#5c430f 100%);
+  --halo1:rgba(173,190,235,.38); --halo2:rgba(240,205,170,.32);
+  --watch:#a3203f; --create:#8a5600; --build:#1d4da6; --work:#0a6a71; --join:#126842; --follow:#68379a;
+  --display:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;
+  --body:"Jost",Futura,"Century Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#070a17; --bg2:#0e1327; --ink:#eef0f8; --muted:#a4acc6; --line:rgba(226,232,255,.12);
+    --gold:#dec38d; --goldline:rgba(222,195,141,.30); --glass:rgba(9,13,30,.70); --card:rgba(19,25,50,.62);
+    --shadow:0 34px 70px -34px rgba(0,0,0,.85);
+    --foil:linear-gradient(105deg,#b89658 0%,#f6e6bd 22%,#cbd6ff 45%,#fff3d4 68%,#b89658 100%);
+    --halo1:rgba(70,92,180,.28); --halo2:rgba(170,128,80,.15);
+    --watch:#ff7d96; --create:#f1bd5a; --build:#82abff; --work:#6cd9de; --join:#62d6a0; --follow:#c59cff;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#070a17; --bg2:#0e1327; --ink:#eef0f8; --muted:#a4acc6; --line:rgba(226,232,255,.12);
+  --gold:#dec38d; --goldline:rgba(222,195,141,.30); --glass:rgba(9,13,30,.70); --card:rgba(19,25,50,.62);
+  --shadow:0 34px 70px -34px rgba(0,0,0,.85);
+  --foil:linear-gradient(105deg,#b89658 0%,#f6e6bd 22%,#cbd6ff 45%,#fff3d4 68%,#b89658 100%);
+  --halo1:rgba(70,92,180,.28); --halo2:rgba(170,128,80,.15);
+  --watch:#ff7d96; --create:#f1bd5a; --build:#82abff; --work:#6cd9de; --join:#62d6a0; --follow:#c59cff;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1180px;margin-inline:auto}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(60vmax 50vmax at 82% 8%,var(--halo1),transparent 68%),radial-gradient(55vmax 45vmax at 4% 62%,var(--halo2),transparent 70%)}
+header,main,footer{position:relative;z-index:1}
+
+/* top bar */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.brand svg{width:34px;height:34px;color:var(--gold)}
+.brand span{font:500 17px/1 var(--display);letter-spacing:.06em}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+nav::-webkit-scrollbar{display:none}
+nav a{text-decoration:none;font-size:14.5px;color:var(--muted);padding:7px 12px;border-radius:99px;white-space:nowrap;transition:color .2s,background .2s}
+nav a:hover{color:var(--ink);background:var(--line)}
+nav a[aria-current="true"]{color:var(--ink);box-shadow:inset 0 0 0 1px var(--goldline)}
+.tools{display:flex;gap:8px;flex:none}
+.tool{height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 12px;border-radius:99px;border:1px solid var(--goldline);background:var(--card)}
+.tool svg{width:17px;height:17px}
+.tool kbd{font:400 12px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+
+/* hero */
+.hero{padding-block:14px 48px}
+.hero .inner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+h1{margin:0;font:500 clamp(54px,7.4vw,104px)/.94 var(--display);letter-spacing:-.025em}
+h1 span{display:block}
+h1 em{display:block;font-weight:400;padding:0 .08em .1em 0;
+  background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 11s ease-in-out infinite alternate}
+@keyframes foil{from{background-position:0 0}to{background-position:100% 0}}
+.lede{font-size:clamp(17px,1.7vw,20px);font-weight:300;color:var(--muted);max-width:30em;margin:18px 0 28px;text-wrap:pretty}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;text-decoration:none;border:1px solid var(--goldline);background:var(--card);font-weight:500;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tally{margin:30px 0 0;padding-top:18px;border-top:1px solid var(--goldline);color:var(--muted);font-size:14.5px;max-width:30em}
+.tally b{font:500 20px var(--display);color:var(--ink);font-variant-numeric:lining-nums}
+
+/* the sky */
+.sky{min-width:0}
+.stage{position:relative;width:100%;max-width:clamp(400px,calc(100vh - 252px),640px);margin-inline:auto;aspect-ratio:1/1}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage canvas.drag{cursor:grabbing}
+.stage canvas.hot{cursor:pointer}
+.legend{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:-18px 0 12px}
+.legend button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13.5px}
+.legend button[aria-pressed="true"]{border-color:var(--gem);box-shadow:inset 0 0 0 1px var(--gem)}
+.dot{width:8px;height:8px;transform:rotate(45deg);background:var(--gem);box-shadow:0 0 10px var(--gem);flex:none}
+.chosen{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:12px;max-width:600px;margin-inline:auto;padding:12px 16px;border-radius:20px;background:var(--card);border:1px solid var(--goldline);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.chosen .text{min-width:0;height:62px;display:flex;flex-direction:column;justify-content:center}
+/* name and description keep a fixed height, so the buttons never move between stars */
+.chosen strong{display:block;flex:none;font:500 19px/24px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chosen small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--muted);font-size:13.5px;line-height:19px;max-height:38px}
+.chosen .acts{display:flex;gap:7px}
+.chosen .btn{min-height:40px;padding:0 15px;font-size:14px;gap:6px}
+.chosen .btn:hover{transform:none}
+.sky{container-type:inline-size}
+@container (max-width:579px){
+  .legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px;margin-inline:auto}
+  .legend button{justify-content:center;padding:0 6px}
+  .chosen{grid-template-columns:auto minmax(0,1fr)}
+  .chosen .acts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .chosen .btn{padding:0 4px}
+}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
+
+/* monogram seal: a faceted ring in the section's gem colour */
+.seal{position:relative;width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:50%;font:500 19px/1 var(--display);color:var(--gem)}
+.seal::before{content:"";position:absolute;inset:0;border-radius:50%;padding:1.5px;
+  background:conic-gradient(from 210deg,var(--gem),var(--goldline),var(--gem) 38%,transparent 52%,var(--gem) 76%,var(--goldline),var(--gem));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.seal::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid var(--line)}
+
+/* halls */
+.hall{padding-block:54px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.hall .inner{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:start}
+.hall-head{position:sticky;top:calc(100px + env(safe-area-inset-top,0px))}
+.hall-head .dot{display:block;width:13px;height:13px;margin:0 0 20px 3px}
+h2{margin:0;font:500 clamp(30px,3vw,37px)/1.08 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.hall-head p{margin:12px 0 0;color:var(--muted);font-weight:300;font-size:16.5px}
+.hall-head .count{font-size:13.5px;color:var(--gold);margin-top:14px;font-weight:400}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid.odd>li:first-child{grid-column:1/-1}
+.card{position:relative;height:100%;display:flex;flex-direction:column;gap:16px;padding:22px;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--gem) 17%,transparent),transparent 65%)}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--gem) 55%,transparent)}
+.card:hover::before,.card:focus-within::before{opacity:1}
+.card:hover .seal::before{transform:rotate(140deg)}
+.card.flash{animation:flash 2.2s ease-out}
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--gem),var(--shadow)}100%{box-shadow:0 0 0 0 transparent}}
+.card-top{display:flex;gap:16px;align-items:center}
+.card-top>div{min-width:0}
+h3{margin:0;font:500 22px/1.2 var(--display);text-wrap:balance}
+.card p{margin:3px 0 0;color:var(--muted);font-weight:300;font-size:15px;line-height:1.45}
+.card-foot{margin-top:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.addr{flex:1 1 100%;min-width:0;font-size:13px;color:var(--muted);overflow-wrap:anywhere;line-height:1.4}
+.mini{position:relative;z-index:2;min-height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:transparent;font-size:13px}
+.mini:hover{border-color:var(--gem)}
+.open{margin-left:auto;text-decoration:none;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 15px;border-radius:99px;font-size:13px;font-weight:500;border:1px solid var(--gem);color:var(--gem)}
+/* the whole card opens the link */
+.open::after{content:"";position:absolute;inset:0;z-index:1}
+
+footer{padding-block:60px 44px;border-top:1px solid var(--goldline);text-align:center}
+footer .mark{color:var(--ink);font:italic 400 clamp(34px,6vw,64px)/1.1 var(--display);margin:0}
+footer p{color:var(--muted);font-weight:300;max-width:34em;margin:12px auto 24px}
+footer .cta{justify-content:center}
+
+/* dialogs */
+dialog{color:var(--ink);background:var(--bg2);border:1px solid var(--goldline);border-radius:24px;padding:0;box-shadow:var(--shadow);width:min(600px,calc(100vw - 32px));max-height:min(80vh,640px)}
+dialog::backdrop{background:rgba(5,8,20,.58);backdrop-filter:blur(6px)}
+#palette{margin-top:11vh}
+#palette[open]{display:flex;flex-direction:column}
+.search-row{display:flex;gap:10px;align-items:center;padding:14px;border-bottom:1px solid var(--line)}
+#q{flex:1;min-width:0;background:transparent;border:0;outline:0;font-size:18px;padding:8px}
+.search-row:focus-within{box-shadow:inset 0 -2px 0 var(--gold)}
+.results{list-style:none;margin:0;padding:8px;overflow:auto;min-height:0}
+.results a{display:flex;align-items:center;gap:13px;padding:10px 12px;border-radius:14px;text-decoration:none}
+.results a.on{background:var(--line)}
+.results .seal{width:40px;height:40px;font-size:15px}
+.results b{display:block;font-weight:500;line-height:1.3}
+.results small{display:block;color:var(--muted);line-height:1.35}
+.results a>span:last-child{min-width:0}
+.empty{padding:26px 16px;color:var(--muted);text-align:center}
+#qr{width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 32px);text-align:center}
+.qr-body{padding:24px}
+.qr-body h2{font-size:26px}
+.qr-body p{margin:4px 0 16px;color:var(--muted);font-size:14.5px}
+.qr-box{background:#fff;border-radius:16px;padding:6px;width:min(100%,280px);margin-inline:auto;aspect-ratio:1/1}
+.qr-box svg{display:block;width:100%;height:100%}
+.url,#alltext{width:100%;margin:16px 0 12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:13px}
+#alltext{height:44vh;resize:none;margin-top:0}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.row .btn{min-height:42px;padding:0 18px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:40;background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:99px;font-size:14px;max-width:calc(100vw - 32px);text-align:center;transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (max-width:1040px){
+  .bar{flex-wrap:wrap;gap:0 12px;padding-top:10px}
+  .tools{margin-left:auto}
+  nav{order:3;width:100%;margin:4px 0 8px;justify-content:safe center}
+  .hall{scroll-margin-top:112px}
+}
+@media (max-width:920px){
+  .stage{max-width:600px}
+  .legend{margin-top:-8px}
+  .hero .inner{grid-template-columns:minmax(0,1fr);gap:22px}
+  .hero{padding-block:30px 44px}
+  .hall .inner{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hall-head{position:static}
+  .hall-head .dot{margin-bottom:14px}
+  .hall{padding-block:42px}
+}
+@media (max-width:620px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .tool kbd{display:none}
+  nav{justify-content:flex-start}
+  nav a{padding:6px 10px}
+}
+@media (max-width:379px){.brand span{display:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<header class="wrap"><div class="inner bar">
+<a class="brand" href="#top" aria-label="Zero White Dreams, back to top"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="18" cy="18" r="16.5" stroke-width="1"/><ellipse cx="18" cy="18" rx="6.5" ry="10" stroke-width="1.6"/><path d="M28 4.5c.5 2.6 1.4 3.5 4 4-2.6.5-3.5 1.4-4 4-.5-2.6-1.4-3.5-4-4 2.6-.5 3.5-1.4 4-4z" fill="currentColor" stroke="none"/></svg><span>Zero White Dreams</span></a>
+<nav aria-label="Sections"><a href="#watch">Watch</a><a href="#create">Create</a><a href="#build">Build</a><a href="#work">Work</a><a href="#join">Join</a><a href="#follow">Follow</a></nav>
+<div class="tools">
+<button class="tool" type="button" data-search aria-label="Search all links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><kbd>Ctrl K</kbd></button>
+<button class="tool" type="button" id="themeBtn" aria-label="Switch between pearl and night"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+</div></div></header>
+
+<main id="top">
+<section class="hero wrap" aria-label="Introduction"><div class="inner">
+<div>
+<h1><span>Zero White</span><em>Dreams</em></h1>
+<p class="lede">A creative studio exploring stories, games, AI, and digital experiences.</p>
+<div class="cta">
+<a class="btn solid" href="https://youtube.com/@zerowhitedreams" target="_blank" rel="noopener noreferrer">Start with the main channel <span aria-hidden="true">↗</span></a>
+<button class="btn" type="button" data-search>Find a link</button>
+</div>
+<p class="tally"><b>21</b> places to find the studio, including <b>4</b> video channels. Each link is a star in this sky.</p>
+</div>
+<div class="sky">
+<div class="stage"><canvas id="sky" tabindex="0" role="img" aria-label="Interactive star map of all 21 links in six constellations. Use arrow keys to turn it. Every link is also listed below."></canvas></div>
+<div class="legend" role="group" aria-label="Turn the sky to a constellation"><button type="button" data-go="watch" aria-pressed="true" style="--gem:var(--watch)"><span class="dot" aria-hidden="true"></span>Watch</button><button type="button" data-go="create" aria-pressed="false" style="--gem:var(--create)"><span class="dot" aria-hidden="true"></span>Create</button><button type="button" data-go="build" aria-pressed="false" style="--gem:var(--build)"><span class="dot" aria-hidden="true"></span>Build</button><button type="button" data-go="work" aria-pressed="false" style="--gem:var(--work)"><span class="dot" aria-hidden="true"></span>Work</button><button type="button" data-go="join" aria-pressed="false" style="--gem:var(--join)"><span class="dot" aria-hidden="true"></span>Join</button><button type="button" data-go="follow" aria-pressed="false" style="--gem:var(--follow)"><span class="dot" aria-hidden="true"></span>Follow</button></div>
+<div class="chosen" id="chosen" style="--gem:var(--watch)" aria-live="polite">
+<span class="seal" id="cSeal" aria-hidden="true">D</span>
+<span class="text"><strong id="cName">Zero White Dreams</strong><small id="cDesc">Main Dreams channel</small></span>
+<span class="acts">
+<a class="btn solid" id="cOpen" href="https://youtube.com/@zerowhitedreams" target="_blank" rel="noopener noreferrer">Open <span aria-hidden="true">↗</span></a>
+<button class="btn" type="button" id="cCopy" data-copy="0">Copy</button>
+<button class="btn" type="button" id="cQr" data-qr="0">QR</button>
+<button class="btn" type="button" id="next" aria-label="Go to the next star">Next</button>
+</span></div>
+<p class="hint">Drag to turn the sky. Tap a star to choose it.</p>
+</div>
+</div></section>
+<section class="hall wrap" id="watch" style="--gem:var(--watch)" aria-labelledby="h-watch"><div class="inner">
+<div class="hall-head"><span class="dot" aria-hidden="true"></span><h2 id="h-watch">YouTube video channels</h2><p>Four channels, each with its own mood.</p><p class="count">4 links</p></div>
+<ul class="grid"><li><article class="card" id="link-0" style="--gem:var(--watch)">
+<div class="card-top"><span class="seal" aria-hidden="true">D</span><div><h3>Zero White Dreams</h3><p>Main Dreams channel</p></div></div>
+<div class="card-foot"><span class="addr">youtube.com/@zerowhitedreams</span>
+<button class="mini" type="button" data-copy="0" aria-label="Copy Zero White Dreams link">Copy</button>
+<button class="mini" type="button" data-qr="0" aria-label="Show QR code for Zero White Dreams">QR</button>
+<a class="open" href="https://youtube.com/@zerowhitedreams" target="_blank" rel="noopener noreferrer" aria-label="Open Zero White Dreams (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-1" style="--gem:var(--watch)">
+<div class="card-top"><span class="seal" aria-hidden="true">G</span><div><h3>Zero White Games</h3><p>Gaming content</p></div></div>
+<div class="card-foot"><span class="addr">youtube.com/@zerowhitegames</span>
+<button class="mini" type="button" data-copy="1" aria-label="Copy Zero White Games link">Copy</button>
+<button class="mini" type="button" data-qr="1" aria-label="Show QR code for Zero White Games">QR</button>
+<a class="open" href="https://youtube.com/@zerowhitegames" target="_blank" rel="noopener noreferrer" aria-label="Open Zero White Games (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-2" style="--gem:var(--watch)">
+<div class="card-top"><span class="seal" aria-hidden="true">C</span><div><h3>Zero White Casual</h3><p>Casual and everyday content</p></div></div>
+<div class="card-foot"><span class="addr">youtube.com/@zerowhitecasual</span>
+<button class="mini" type="button" data-copy="2" aria-label="Copy Zero White Casual link">Copy</button>
+<button class="mini" type="button" data-qr="2" aria-label="Show QR code for Zero White Casual">QR</button>
+<a class="open" href="https://youtube.com/@zerowhitecasual" target="_blank" rel="noopener noreferrer" aria-label="Open Zero White Casual (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-3" style="--gem:var(--watch)">
+<div class="card-top"><span class="seal" aria-hidden="true">AI</span><div><h3>Zero White AI</h3><p>AI-focused content</p></div></div>
+<div class="card-foot"><span class="addr">youtube.com/@zerowhiteai</span>
+<button class="mini" type="button" data-copy="3" aria-label="Copy Zero White AI link">Copy</button>
+<button class="mini" type="button" data-qr="3" aria-label="Show QR code for Zero White AI">QR</button>
+<a class="open" href="https://youtube.com/@zerowhiteai" target="_blank" rel="noopener noreferrer" aria-label="Open Zero White AI (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li></ul>
+</div></section><section class="hall wrap" id="create" style="--gem:var(--create)" aria-labelledby="h-create"><div class="inner">
+<div class="hall-head"><span class="dot" aria-hidden="true"></span><h2 id="h-create">Creator storefront and publishing</h2><p>Things to download and things to play.</p><p class="count">2 links</p></div>
+<ul class="grid"><li><article class="card" id="link-4" style="--gem:var(--create)">
+<div class="card-top"><span class="seal" aria-hidden="true">Gu</span><div><h3>Gumroad</h3><p>Digital products, downloads, and creator storefront</p></div></div>
+<div class="card-foot"><span class="addr">mahasvin.gumroad.com</span>
+<button class="mini" type="button" data-copy="4" aria-label="Copy Gumroad link">Copy</button>
+<button class="mini" type="button" data-qr="4" aria-label="Show QR code for Gumroad">QR</button>
+<a class="open" href="https://mahasvin.gumroad.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Gumroad (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-5" style="--gem:var(--create)">
+<div class="card-top"><span class="seal" aria-hidden="true">It</span><div><h3>itch.io</h3><p>Indie games and interactive releases</p></div></div>
+<div class="card-foot"><span class="addr">zerowhitedreams.itch.io</span>
+<button class="mini" type="button" data-copy="5" aria-label="Copy itch.io link">Copy</button>
+<button class="mini" type="button" data-qr="5" aria-label="Show QR code for itch.io">QR</button>
+<a class="open" href="https://zerowhitedreams.itch.io/" target="_blank" rel="noopener noreferrer" aria-label="Open itch.io (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li></ul>
+</div></section><section class="hall wrap" id="build" style="--gem:var(--build)" aria-labelledby="h-build"><div class="inner">
+<div class="hall-head"><span class="dot" aria-hidden="true"></span><h2 id="h-build">AI and open-source ecosystem</h2><p>Models, experiments and source code.</p><p class="count">2 links</p></div>
+<ul class="grid"><li><article class="card" id="link-6" style="--gem:var(--build)">
+<div class="card-top"><span class="seal" aria-hidden="true">HF</span><div><h3>Hugging Face</h3><p>AI models, datasets, Spaces, and ML projects</p></div></div>
+<div class="card-foot"><span class="addr">huggingface.co/zerowhitedreams</span>
+<button class="mini" type="button" data-copy="6" aria-label="Copy Hugging Face link">Copy</button>
+<button class="mini" type="button" data-qr="6" aria-label="Show QR code for Hugging Face">QR</button>
+<a class="open" href="https://huggingface.co/zerowhitedreams" target="_blank" rel="noopener noreferrer" aria-label="Open Hugging Face (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-7" style="--gem:var(--build)">
+<div class="card-top"><span class="seal" aria-hidden="true">Gh</span><div><h3>GitHub</h3><p>Code, repositories, and developer work</p></div></div>
+<div class="card-foot"><span class="addr">github.com/NivairaaWhite</span>
+<button class="mini" type="button" data-copy="7" aria-label="Copy GitHub link">Copy</button>
+<button class="mini" type="button" data-qr="7" aria-label="Show QR code for GitHub">QR</button>
+<a class="open" href="https://github.com/NivairaaWhite" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li></ul>
+</div></section><section class="hall wrap" id="work" style="--gem:var(--work)" aria-labelledby="h-work"><div class="inner">
+<div class="hall-head"><span class="dot" aria-hidden="true"></span><h2 id="h-work">Professional presence</h2><p>Where to connect professionally.</p><p class="count">1 link</p></div>
+<ul class="grid odd"><li><article class="card" id="link-8" style="--gem:var(--work)">
+<div class="card-top"><span class="seal" aria-hidden="true">Li</span><div><h3>LinkedIn</h3><p>Professional identity and work updates</p></div></div>
+<div class="card-foot"><span class="addr">linkedin.com/in/mahasvin-s-s-033315420</span>
+<button class="mini" type="button" data-copy="8" aria-label="Copy LinkedIn link">Copy</button>
+<button class="mini" type="button" data-qr="8" aria-label="Show QR code for LinkedIn">QR</button>
+<a class="open" href="https://www.linkedin.com/in/mahasvin-s-s-033315420/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li></ul>
+</div></section><section class="hall wrap" id="join" style="--gem:var(--join)" aria-labelledby="h-join"><div class="inner">
+<div class="hall-head"><span class="dot" aria-hidden="true"></span><h2 id="h-join">Community and direct connection</h2><p>Follow along, or step in and talk.</p><p class="count">5 links</p></div>
+<ul class="grid odd"><li><article class="card" id="link-9" style="--gem:var(--join)">
+<div class="card-top"><span class="seal" aria-hidden="true">Wc</span><div><h3>WhatsApp Channel</h3><p>Dreams: one-way updates for followers</p></div></div>
+<div class="card-foot"><span class="addr">whatsapp.com channel</span>
+<button class="mini" type="button" data-copy="9" aria-label="Copy WhatsApp Channel link">Copy</button>
+<button class="mini" type="button" data-qr="9" aria-label="Show QR code for WhatsApp Channel">QR</button>
+<a class="open" href="https://whatsapp.com/channel/0029Vb8ZHyQ6LwHeMSmqDu3o" target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp Channel (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-10" style="--gem:var(--join)">
+<div class="card-top"><span class="seal" aria-hidden="true">Wg</span><div><h3>WhatsApp Group</h3><p>Group discussion and community interaction</p></div></div>
+<div class="card-foot"><span class="addr">chat.whatsapp.com invite</span>
+<button class="mini" type="button" data-copy="10" aria-label="Copy WhatsApp Group link">Copy</button>
+<button class="mini" type="button" data-qr="10" aria-label="Show QR code for WhatsApp Group">QR</button>
+<a class="open" href="https://chat.whatsapp.com/HxAilUKTajx3VNjqbZGocr" target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp Group (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-11" style="--gem:var(--join)">
+<div class="card-top"><span class="seal" aria-hidden="true">Dc</span><div><h3>Discord</h3><p>Community chat and collaboration</p></div></div>
+<div class="card-foot"><span class="addr">discord.gg/5MWWwa3pn</span>
+<button class="mini" type="button" data-copy="11" aria-label="Copy Discord link">Copy</button>
+<button class="mini" type="button" data-qr="11" aria-label="Show QR code for Discord">QR</button>
+<a class="open" href="https://discord.gg/5MWWwa3pn" target="_blank" rel="noopener noreferrer" aria-label="Open Discord (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-12" style="--gem:var(--join)">
+<div class="card-top"><span class="seal" aria-hidden="true">Ag</span><div><h3>Arattai Group</h3><p>Group community space</p></div></div>
+<div class="card-foot"><span class="addr">chat.arattai.in invite</span>
+<button class="mini" type="button" data-copy="12" aria-label="Copy Arattai Group link">Copy</button>
+<button class="mini" type="button" data-qr="12" aria-label="Show QR code for Arattai Group">QR</button>
+<a class="open" href="https://chat.arattai.in/groups/q43545f313436363333333632333634353135393439355f32303033343336373831302d47437c3031303032313133333230343137393537383633393134393730" target="_blank" rel="noopener noreferrer" aria-label="Open Arattai Group (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-13" style="--gem:var(--join)">
+<div class="card-top"><span class="seal" aria-hidden="true">Ap</span><div><h3>Arattai Profile</h3><p>Personal and public profile</p></div></div>
+<div class="card-foot"><span class="addr">aratt.ai/@dreams0</span>
+<button class="mini" type="button" data-copy="13" aria-label="Copy Arattai Profile link">Copy</button>
+<button class="mini" type="button" data-qr="13" aria-label="Show QR code for Arattai Profile">QR</button>
+<a class="open" href="https://aratt.ai/@dreams0" target="_blank" rel="noopener noreferrer" aria-label="Open Arattai Profile (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li></ul>
+</div></section><section class="hall wrap" id="follow" style="--gem:var(--follow)" aria-labelledby="h-follow"><div class="inner">
+<div class="hall-head"><span class="dot" aria-hidden="true"></span><h2 id="h-follow">Social and discovery platforms</h2><p>Short updates, images and conversations.</p><p class="count">7 links</p></div>
+<ul class="grid odd"><li><article class="card" id="link-14" style="--gem:var(--follow)">
+<div class="card-top"><span class="seal" aria-hidden="true">Ig</span><div><h3>Instagram</h3><p>Visual updates and short-form content</p></div></div>
+<div class="card-foot"><span class="addr">@zerowhitedreams</span>
+<button class="mini" type="button" data-copy="14" aria-label="Copy Instagram link">Copy</button>
+<button class="mini" type="button" data-qr="14" aria-label="Show QR code for Instagram">QR</button>
+<a class="open" href="https://www.instagram.com/zerowhitedreams/" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-15" style="--gem:var(--follow)">
+<div class="card-top"><span class="seal" aria-hidden="true">Fb</span><div><h3>Facebook</h3><p>Page and social sharing</p></div></div>
+<div class="card-foot"><span class="addr">facebook.com share link</span>
+<button class="mini" type="button" data-copy="15" aria-label="Copy Facebook link">Copy</button>
+<button class="mini" type="button" data-qr="15" aria-label="Show QR code for Facebook">QR</button>
+<a class="open" href="https://www.facebook.com/share/1G9CSJRQA8/" target="_blank" rel="noopener noreferrer" aria-label="Open Facebook (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-16" style="--gem:var(--follow)">
+<div class="card-top"><span class="seal" aria-hidden="true">X</span><div><h3>X</h3><p>Short updates and conversations</p></div></div>
+<div class="card-foot"><span class="addr">@ZeroWhiteDreams</span>
+<button class="mini" type="button" data-copy="16" aria-label="Copy X link">Copy</button>
+<button class="mini" type="button" data-qr="16" aria-label="Show QR code for X">QR</button>
+<a class="open" href="https://x.com/ZeroWhiteDreams" target="_blank" rel="noopener noreferrer" aria-label="Open X (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-17" style="--gem:var(--follow)">
+<div class="card-top"><span class="seal" aria-hidden="true">Pi</span><div><h3>Pinterest</h3><p>Ideas, collections, and visual inspiration</p></div></div>
+<div class="card-foot"><span class="addr">pin.it/2HGxlHoNn</span>
+<button class="mini" type="button" data-copy="17" aria-label="Copy Pinterest link">Copy</button>
+<button class="mini" type="button" data-qr="17" aria-label="Show QR code for Pinterest">QR</button>
+<a class="open" href="https://pin.it/2HGxlHoNn" target="_blank" rel="noopener noreferrer" aria-label="Open Pinterest (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-18" style="--gem:var(--follow)">
+<div class="card-top"><span class="seal" aria-hidden="true">Bs</span><div><h3>Bluesky</h3><p>Social updates and conversations</p></div></div>
+<div class="card-foot"><span class="addr">@zerowhitedreams.bsky.social</span>
+<button class="mini" type="button" data-copy="18" aria-label="Copy Bluesky link">Copy</button>
+<button class="mini" type="button" data-qr="18" aria-label="Show QR code for Bluesky">QR</button>
+<a class="open" href="https://bsky.app/profile/zerowhitedreams.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Open Bluesky (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-19" style="--gem:var(--follow)">
+<div class="card-top"><span class="seal" aria-hidden="true">Re</span><div><h3>Reddit</h3><p>Community posts and discussions</p></div></div>
+<div class="card-foot"><span class="addr">u/ZeroWhiteDreams</span>
+<button class="mini" type="button" data-copy="19" aria-label="Copy Reddit link">Copy</button>
+<button class="mini" type="button" data-qr="19" aria-label="Show QR code for Reddit">QR</button>
+<a class="open" href="https://www.reddit.com/user/ZeroWhiteDreams/" target="_blank" rel="noopener noreferrer" aria-label="Open Reddit (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li><li><article class="card" id="link-20" style="--gem:var(--follow)">
+<div class="card-top"><span class="seal" aria-hidden="true">Th</span><div><h3>Threads</h3><p>Short-form social conversations</p></div></div>
+<div class="card-foot"><span class="addr">@zerowhitedreams</span>
+<button class="mini" type="button" data-copy="20" aria-label="Copy Threads link">Copy</button>
+<button class="mini" type="button" data-qr="20" aria-label="Show QR code for Threads">QR</button>
+<a class="open" href="https://www.threads.com/@zerowhitedreams" target="_blank" rel="noopener noreferrer" aria-label="Open Threads (new tab)">Open <span aria-hidden="true">↗</span></a></div>
+</article></li></ul>
+</div></section>
+</main>
+
+<footer class="wrap"><div class="inner">
+<p class="mark">Zero White Dreams</p>
+<p>A creative studio exploring stories, games, AI, and digital experiences.</p>
+<div class="cta"><button class="btn solid" type="button" id="copyAll">Copy all 21 links</button><a class="btn" href="#top">Back to the sky</a></div>
+</div></footer>
+
+<dialog id="palette" aria-label="Search all links">
+<div class="search-row"><label class="sr" for="q">Search all links</label>
+<input id="q" type="text" placeholder="Search: games, code, chat…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="results">
+<button class="mini" type="button" data-close>Close</button></div>
+<ul class="results" id="results" role="listbox" aria-label="Results"></ul>
+</dialog>
+
+<dialog id="qr" aria-labelledby="qrTitle"><div class="qr-body">
+<h2 id="qrTitle">Link</h2><p>Scan with a phone camera to open it.</p>
+<div class="qr-box" id="qrBox"></div>
+<label class="sr" for="qrUrl">Link address</label><input class="url" id="qrUrl" readonly>
+<div class="row"><a class="btn solid" id="qrOpen" href="#top" target="_blank" rel="noopener noreferrer">Open ↗</a><button class="btn" type="button" id="qrCopy">Copy link</button><button class="btn" type="button" data-close autofocus>Close</button></div>
+</div></dialog>
+
+<dialog id="all" aria-label="All links as text"><div class="qr-body">
+<label class="sr" for="alltext">All links as text</label><textarea id="alltext" readonly></textarea>
+<div class="row"><button class="btn" type="button" data-close>Close</button></div>
+</div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script>window.ZWD={"groups":[{"key":"watch","word":"Watch","title":"YouTube video channels"},{"key":"create","word":"Create","title":"Creator storefront and publishing"},{"key":"build","word":"Build","title":"AI and open-source ecosystem"},{"key":"work","word":"Work","title":"Professional presence"},{"key":"join","word":"Join","title":"Community and direct connection"},{"key":"follow","word":"Follow","title":"Social and discovery platforms"}],"links":[{"group":"watch","mono":"D","name":"Zero White Dreams","desc":"Main Dreams channel","url":"https://youtube.com/@zerowhitedreams","qr":["11111110110101100010001111111","10000010001101101001101000001","10111010011010001111001011101","10111010100010010011101011101","10111010111010111000001011101","10000010111100001111101000001","11111110101010101010101111111","00000000111001010100000000000","10001011110101010101111111001","01010100110101111111011111111","11000110011100010010101100001","01100001111010111111101001011","00010011111111100100110100010","11111100100000011000101111111","10101110100101110010111001101","10011001000101010110110000011","01110011101011000100110100010","11010000100011111110001111011","00101010000110011100101010101","00111100110010101101101010011","11000111010111101100111111001","00000000110010011111100010001","11111110100001111101101011101","10000010010101010111100010011","10111010101111000101111111010","10111010001001111000000000001","10111010011111110110010001111","10000010001000110100100001011","11111110100110000100101000010"]},{"group":"watch","mono":"G","name":"Zero White Games","desc":"Gaming content","url":"https://youtube.com/@zerowhitegames","qr":["11111110011011101011001111111","10000010100000110111001000001","10111010011011101001101011101","10111010010101110010101011101","10111010101000101001001011101","10000010010111011001001000001","11111110101010101010101111111","00000000000001100101000000000","10101010011100100100100010010","11011101110100101001101001001","01001111111011000100011010111","11001100011100011110100000010","00111011111100001101111101011","11110100001011001110011001001","10011110111010100100001111011","11010001111101111111111001010","00101011111100111101111101011","00010101110010101000111001101","10100111011001000010011100011","01010001110000010100100011010","10100111011110001101111110000","00000000101101001001100010111","11111110000000100011101011011","10000010001101101110100011001","10111010110100101100111110001","10111010010100101110110110111","10111010100110000000100111001","10000010000011011101101000010","11111110101111101101100001011"]},{"group":"watch","mono":"C","name":"Zero White Casual","desc":"Casual and everyday content","url":"https://youtube.com/@zerowhitecasual","qr":["11111110001111111110001111111","10000010111010000000001000001","10111010110100011001001011101","10111010100010111101001011101","10111010001011001001101011101","10000010000001101110001000001","11111110101010101010101111111","00000000101001000010000000000","10000010110100110100011001110","10100100111110110110010110110","10110111100010011100100010000","10000001101000101001110111000","10011010001111110000101000001","10001000110111111001001110011","01010111101101111100110111100","11101001010001111000000110101","01101110011100111101000101100","11110000000010011111101110111","11010111011101110111001001001","10000001001000100011110100000","10101010100100010101111110111","00000000101111010110100011000","11111110011001111011101011100","10000010010111010001100010000","10111010000101011001111111001","10111010011110011001100001101","10111010010001111000011111110","10000010001000000010010111101","11111110100000110101011001100"]},{"group":"watch","mono":"AI","name":"Zero White AI","desc":"AI-focused content","url":"https://youtube.com/@zerowhiteai","qr":["11111110010100010011101111111","10000010100100010110101000001","10111010101011000011001011101","10111010000101111101101011101","10111010000100000011001011101","10000010001101010001101000001","11111110101010101010101111111","00000000001000011111000000000","01110110011000100110000000110","10111001011010101001111111101","00001011001010011110001111010","01101100111011111000100010001","01010110111101110100010100111","11001101010011001111001101101","00010110001010010011111111011","10011001111011000010000011001","00101111111100100011010011000","01001100101001001000110100100","10010011011001111000101011000","00011000010110000111011100100","01100010000011011110111111101","00000000110111000011100011011","11111110011101101111101010110","10000010110010000010100010000","10111010000011010100111111101","10111010101100011101000011001","10111010111010100100100100101","10000010110001010010110011010","11111110011111100011101100110"]},{"group":"create","mono":"Gu","name":"Gumroad","desc":"Digital products, downloads, and creator storefront","url":"https://mahasvin.gumroad.com/","qr":["11111110110001111111101111111","10000010010011000010101000001","10111010001010001011101011101","10111010001100001101001011101","10111010110001100111101011101","10000010101110001000101000001","11111110101010101010101111111","00000000001000100000000000000","01111111010010111110000110001","00101100110001100011111111001","11011010011010001010111101100","10000100001111000001011101010","00110111000110010100010101111","11011101010000111101111011011","10001010110001011100110100000","10001000111010001000100011011","01000110001011101011000001101","10101100011100110011111111011","10010011001101011110001001000","10001101001100010001101011000","10001010110010110101111110101","00000000100111001000100011011","11111110101001111011101010010","10000010100111110011100011011","10111010111001100010111111101","10111010101101111011110101100","10111010100110100101111111010","10000010110001001010100011010","11111110000010100100010011100"]},{"group":"create","mono":"It","name":"itch.io","desc":"Indie games and interactive releases","url":"https://zerowhitedreams.itch.io/","qr":["11111110001111111010001111111","10000010001011100111001000001","10111010111000010101001011101","10111010000000111010101011101","10111010101100010110001011101","10000010111000100011001000001","11111110101010101010101111111","00000000011001000100100000000","01001010110010111111110110100","10011101010101000110011110111","01111010110001011010010000001","11001000000001001110110011011","01000110111101000101100100001","10101101011100000100001010101","01101011011101100010011010001","10101101011100000101000101001","10000110101010000100000000010","10000101000011000010001111101","00000010011010010010100000101","00110101111001100110000101011","11100111110010011100111111000","00000000111111011110100010101","11111110000100010101101010001","10000010001001011111100011011","10111010111111110101111110010","10111010001101110110000100101","10111010010010110101110001011","10000010110000100100100101011","11111110001111110100101011010"]},{"group":"build","mono":"HF","name":"Hugging Face","desc":"AI models, datasets, Spaces, and ML projects","url":"https://huggingface.co/zerowhitedreams","qr":["11111110111100111110101111111","10000010011001001101001000001","10111010001010111111101011101","10111010111001111011001011101","10111010111101011100001011101","10000010110000101111001000001","11111110101010101010101111111","00000000111110110101000000000","10001011101001100101111111001","11101101110101111010001111111","01010011001110011110010010001","00110101101110001111101001011","01111110110101101100110000010","01101001101000111000101111111","00111110100101111000100011101","00111000011001010100110000011","11111011001001000101110000010","10010101001111111110001111011","00100011100010010010101000101","00100100110100110111000000011","11110010110001100101111111001","00000000101100011001100010001","11111110100011111011101011101","10000010001101010111100010010","10111010101011001101111111010","10111010000011111110110100001","10111010011100010100010001111","10000010010011111100101101011","11111110110100110100101001010"]},{"group":"build","mono":"Gh","name":"GitHub","desc":"Code, repositories, and developer work","url":"https://github.com/NivairaaWhite","qr":["11111110110110001101001111111","10000010111000100000101000001","10111010010010000010001011101","10111010010111010100001011101","10111010000000010011101011101","10000010010110001100101000001","11111110101010101010101111111","00000000001111000000000000000","01000011100001010101010000011","00011001100111000111000111010","10110010011110011010111001000","10111100101010100010001110000","11011011001101000001111001010","11100101111010111101101011001","01100110101100011010110100000","10100001110010011011011011110","01000110010010110100000101101","10011001000101000011101111101","11000011101000010101100010001","10111001010001101001011001000","10100111100100010100111110010","00000000101111010110100011100","11111110110001110011101010000","10000010011000111001100011011","10111010010001101001111110011","10111010000101111001100101101","10111010001001010111111110110","10000010100111000011000011101","11111110001000110111000010100"]},{"group":"work","mono":"Li","name":"LinkedIn","desc":"Professional identity and work updates","url":"https://www.linkedin.com/in/mahasvin-s-s-033315420/","qr":["111111101110101111100001001111111","100000100010000011011100101000001","101110100100110100011101101011101","101110101000101001110010101011101","101110101011011000111111101011101","100000101111011011111000001000001","111111101010101010101010101111111","000000001011101111100100000000000","100010111100000001011110111111001","111110001100111110101001010001100","111010111101000101000111011001010","000000011101101001111100110000011","100001100111111100101101001011011","110011001000110011011111100001100","010101111001101010101001111001110","011000001000010001111110011110000","000111111000111101001110101010010","001000010001111101100001100001100","110011111001100110101101100101010","100100010101001000000100111100010","111000100110000110001100011111011","100010001101010001101111110100010","000000111011110101100011010010010","000011011001111111100101011000011","111110110101010001111110111110011","000000001100000110100001100010110","111111101110011101000100101011010","100000100110010111101110100010000","101110101000111100110100111111010","101110100100111011001011001111000","101110100001111010100100011111100","100000100001011001110100111001000","111111101110010101011110101000001"]},{"group":"join","mono":"Wc","name":"WhatsApp Channel","desc":"Dreams: one-way updates for followers","url":"https://whatsapp.com/channel/0029Vb8ZHyQ6LwHeMSmqDu3o","qr":["111111100101011001111101001111111","100000100101011111001110001000001","101110101001110010011111101011101","101110101001001010110110101011101","101110101010000100111101001011101","100000101010000111101100101000001","111111101010101010101010101111111","000000001001000100010110100000000","101111100010110101000011001111100","111010000101001000110011001101110","001101101110000100101110101010110","011011010000001110101110010011110","110100111101100000111110110011001","000111010001111111110110010001111","111001101010111000101100011100010","000110001100100010101101011111100","100001110100001001000010010110001","110001000000001011111111011101111","000110111111011111001000000110100","011110010100111111111110110111101","010111101010110110011010000101000","101110011011011100111101011000101","100011110100100110100100110110010","101010010100011100001100011110110","101100110111001101000001111111010","000000001001101010111000100010111","111111100110101100101111101010100","100000101100011010010111100011100","101110101011101000100010111111000","101110101110101111001010110010011","101110101100010001001010001100100","100000100100110010100100110011100","111111101011000001000011101101110"]},{"group":"join","mono":"Wg","name":"WhatsApp Group","desc":"Group discussion and community interaction","url":"https://chat.whatsapp.com/HxAilUKTajx3VNjqbZGocr","qr":["111111101101000010110111001111111","100000101110001011001111001000001","101110100101111010110001101011101","101110101011000100100011101011101","101110100100110010100001101011101","100000100101110111100100001000001","111111101010101010101010101111111","000000001101000111010010000000000","101101110111001111101101001001011","110000011001110111111001101101110","001001100010110000101111011111011","111011011100000011010000111101001","000001100100001010001010010001001","100000000110011001001101101100010","100001100110000001011010001100000","011010000100101100000101111101100","100011111001100010100111111011100","110011000111000100001011111011010","111110100001111100101000011110110","100001001100010001101011000010011","100010100111110110010100000101100","100000000010101111001111001100101","000110100110111100111001101000011","011000011010000100101000001001010","101010111101100001010010111110000","000000001101110010010011100011011","111111101011111001111111101010000","100000101011000011110101100011100","101110100100101111101001111110110","101110101100110011010010000100101","101110101100011110000110001100000","100000100010100001101000100110001","111111101101111011011101011011100"]},{"group":"join","mono":"Dc","name":"Discord","desc":"Community chat and collaboration","url":"https://discord.gg/5MWWwa3pn","qr":["11111110001111011011101111111","10000010110000110000101000001","10111010101000111011001011101","10111010000100001100101011101","10111010001111010001001011101","10000010011000010111101000001","11111110101010101010101111111","00000000000010000100100000000","01110110000100111000100000110","01001001100111010011100111001","10111010110111011000001011010","10000101001001000010000101001","00000111000001111100010100111","00110001110110000101001101101","11000111100010010001011111011","00101001111100000010101011001","10110111111011000100010001010","00001001000000000100010100100","10011011101101000100101111100","00101000000101111110111010100","01010111000110111111111110110","00000000111111100100100011011","11111110011110000011101010110","10000010110101100100100010000","10111010000011111000111111101","10111010110111000101000011110","10111010100001100100100100001","10000010111011110010100011010","11111110001011000011111100110"]},{"group":"join","mono":"Ag","name":"Arattai Group","desc":"Group community space","url":"https://chat.arattai.in/groups/q43545f313436363333333632333634353135393439355f32303033343336373831302d47437c3031303032313133333230343137393537383633393134393730","qr":["11111110001100001011100010001010100110001110001111111","10000010011100100011100111010101011011100111001000001","10111010101100010000010010001000110110001001001011101","10111010111011000001110101000011001011010010101011101","10111010110111010000101011111011110111001110001011101","10000010110010100111110010001101101011110110001000001","11111110101010101010101010101010101010101010101111111","00000000101010111101101110001110010100001010000000000","10111110000001011100010011111011101011110101101111100","00111000111100011111001110001010110100001110010101001","01010011000111111000000100010101101011110000001011000","01001000100110100000110011010011110100001010010101010","00110111001100101100010101110110001011110101101010111","11000001011001011011101110001011110100001010010100001","01011011010101001010010101110110001011110100101011110","11110001100101101011001010000111101100011010000100001","00110111000100011001110111100100011011000101100011110","01101000101100101011101110001111101000011010000110001","11110111100000010010101100100100010111101100111011110","11100001011000001110111011000011111000001011010100001","10000010110000001011101110100100000111110100101011110","11010000100100100101110010010011110010001011010111001","10000011011011011011010011101100011111110101101110110","01110000111100011100101100011010110010001111111100010","10011111110101010010010011111100011100110011111111100","11001000101000111000001110001010110001000011100011001","01111010100011000010111110101101101100110100101010010","11001000111110001110100110001011000100001000100011010","01101111111100101000010111111100011011110011111111100","01001100111101101110001111101011010100010110000011011","10100011010101001100010001101100001011110000110110100","10010001111100001001001110110101110100001111001010010","11111010000111100011110001101000011011110000111101110","00000000010000111001001110010100010100001011011110101","01110111010010101001000010001010001011110100110011010","01111101000011001111001001110011110100011011011010010","01111011001010110100010000001000000011110010100101111","00101001111000001000101110110111110100010011010010011","11001111111010110111110000001001000011100100110100000","00100000111111010100100111010111101100001011001010001","01000111101011111001010000001010011110010000100101100","01011100101001010010000101110011100010000011011010001","11011111010101101101010001001100011110011100010101110","01100000110010100000001100000010110010001011001010001","00010011001001110111010111111111001011010100111111110","00000000101000000111101110001011010011001011100011001","11111110001001101001001010101100101011110101101010010","10000010101110110000011010001010010100001011100011000","10111010100100100010101011111111101011110111111111100","10111010101111110100010110001010110100001111110100011","10111010110000001111001011101101101011110100010011111","10000010001101100110110100100011110101001011110100010","11111110110000111110110011010110001010010100001011100"]},{"group":"join","mono":"Ap","name":"Arattai Profile","desc":"Personal and public profile","url":"https://aratt.ai/@dreams0","qr":["1111111001001111001111111","1000001011101000101000001","1011101011000000101011101","1011101011110101101011101","1011101000101000001011101","1000001001001010101000001","1111111010101010101111111","0000000011110000000000000","1000001011011110011001110","1110010001001001010111110","1000011010100101101101011","1100100111100000000001001","1110111011001001101100001","1111110011101001100100010","1000001001101011001111011","1000000101001001011101101","1001011101001110111110100","0000000011101000100010000","1111111001111110101010001","1000001000101010100010011","1011101000100111111110100","1011101000011110111000011","1011101001100010010001101","1000001001011011111110001","1111111011010000111001001"]},{"group":"follow","mono":"Ig","name":"Instagram","desc":"Visual updates and short-form content","url":"https://www.instagram.com/zerowhitedreams/","qr":["11111110011011000110001111111","10000010110111000110001000001","10111010110000011001101011101","10111010111001001101101011101","10111010011100001111001011101","10000010011100101100101000001","11111110101010101010101111111","00000000110010101000100000000","10000010110101110101011001110","10110000100110110111000110110","00001011100100010000111000000","11100001000110101000010101000","01100011101100010011101100001","01010101101111011111101010011","11100011100100111100001101100","01010100011000001001100110101","00101110010001100100100101100","11110001000000111101111110111","11011011000100111011011001001","10010000100100100011111110000","10100010011101000100111110111","00000000110011110010100011000","11111110011011111001101011100","10000010001110111001100010001","10111010010001110001111111010","10111010010010011001010101101","10111010001001011110001111110","10000010010101010010011101101","11111110110000100101010111100"]},{"group":"follow","mono":"Fb","name":"Facebook","desc":"Page and social sharing","url":"https://www.facebook.com/share/1G9CSJRQA8/","qr":["11111110101111011111101111111","10000010101011101010001000001","10111010010101011010001011101","10111010111010111100001011101","10111010010100001001001011101","10000010010010000011001000001","11111110101010101010101111111","00000000100110110111000000000","10110111011011101100001001011","11010000100100111111011110001","11010110001010101010010110110","00010101110111101010000110001","10001110110010101101000001100","01001001011110110111001100111","11011011101011000101101110111","11011101110110101001100110010","01100111000001100011110011010","01001000101000100100100101110","10011010110010011010110100100","00000101001010100101011000100","01010011101110000110111111100","00000000111001000010100011111","11111110111111001101101011010","10000010101011110010100011000","10111010001100000100111110111","10111010101111110110010011001","10111010111110100101000100101","10000010011000111010100101010","11111110100011100011110001010"]},{"group":"follow","mono":"X","name":"X","desc":"Short updates and conversations","url":"https://x.com/ZeroWhiteDreams","qr":["11111110010000010010001111111","10000010000011111111001000001","10111010111000111110001011101","10111010011100000010001011101","10111010101010111110001011101","10000010101110111001101000001","11111110101010101010101111111","00000000011111011111100000000","01001010100111110100110110100","01100101010010100100001110011","00001110011000001010110101101","01100101111011011110110001011","10001011110100001101100100101","00011101000001000010101010101","00010011001011000000001010001","11110101010001001110001101010","01001011111110111010110100000","11101101001010100110000110101","00111011000010110110000001101","00100100110101011111000111001","11000011000110100111111111011","00000000100001011010100010111","11111110011101111101101010001","10000010010101101101100011001","10111010100010010011111110010","10111010010101101110000101010","10111010001111001011110000011","10000010101110000111101101011","11111110000100111000100011010"]},{"group":"follow","mono":"Pi","name":"Pinterest","desc":"Ideas, collections, and visual inspiration","url":"https://pin.it/2HGxlHoNn","qr":["1111111010101001101111111","1000001010100100001000001","1011101001000110101011101","1011101011011110001011101","1011101000010100101011101","1000001000001100101000001","1111111010101010101111111","0000000011110011000000000","1011011100111010001001011","0001100100110100000100010","1100111100011000111010000","1100000010010101010101100","1101011101001010011110111","0110110000011111011110001","0100111110010100111010110","1001100010110001100110001","0000101111000100111111111","0000000010100001100010101","1111111011101110101010111","1000001010010001100010010","1011101000000110111111001","1011101011001100001011111","1011101011110100111010110","1000001000111100011010100","1111111011111110000111111"]},{"group":"follow","mono":"Bs","name":"Bluesky","desc":"Social updates and conversations","url":"https://bsky.app/profile/zerowhitedreams.bsky.social","qr":["111111100101110001100010001111111","100000101101100010100000101000001","101110101100001010111111001011101","101110101010001110101111001011101","101110100011101111100101001011101","100000100111011100100000001000001","111111101010101010101010101111111","000000001110001110001011100000000","100000101111111001010011111001110","100011011000011101110101100011100","100111111101011101001010011010110","000100010000110101111000110111100","101110101110010101001000101100001","101011010011000001111011011101111","011101110111000110001100011001110","101101001100111010101011110011101","010000101100010111000010010110001","010111000010100110111011001001111","101001101110010101111011011101101","001100000101011010010011111011110","111010100001110100100011000111001","100100001111000000010011000111100","100111100011010000001100100000110","101001001100100110000001101101100","110010101110001010100011111110001","000000001110010111111100100010101","111111100000111101000011101010110","100000100001100111101001100011101","101110100000101010000010111111001","101110100101011001111101010110111","101110100111111100010001100111011","100000100101011000010010011111100","111111101101011111001011101100010"]},{"group":"follow","mono":"Re","name":"Reddit","desc":"Community posts and discussions","url":"https://www.reddit.com/user/ZeroWhiteDreams/","qr":["111111101000000110110011001111111","100000100101100001001101001000001","101110101001011011111000101011101","101110101111101111000111001011101","101110100101110001111001001011101","100000101101111100110110001000001","111111101010101010101010101111111","000000001000110111111101100000000","010101111101000010110101011101101","101101000111100000001100111100011","101011100000111111010010111110101","110000000101001001001101110011000","011100111000011110001101011101001","111000011111110001010100101010011","001111110011111110001001011110110","110111001101010111000101001000010","110100110011011100111111101011010","111011011010000101000101000101000","000010110010100100101110010000111","000110010101101001011110111100010","010110111101101000011101110000010","010111001110010110101100100001011","110111101001100010110010101010001","010101000010000010110100000110011","100110110001000111011101111110010","000000001011101111110110100011011","111111101100100100000000101011110","100000101000011001011110100010001","101110100110000011111110111111000","101110101010110100100001101011110","101110100100110001100011110011001","100000101001100010000101110000000","111111100110000100101100111010110"]},{"group":"follow","mono":"Th","name":"Threads","desc":"Short-form social conversations","url":"https://www.threads.com/@zerowhitedreams","qr":["11111110100011100010001111111","10000010100111000001001000001","10111010101011101000101011101","10111010000111000111101011101","10111010111110101011001011101","10000010000000001000101000001","11111110101010101010101111111","00000000011101001000100000000","10011111101100111001010010111","00110101100011110011010110110","11101010101110011110100100100","10110100011010100111101001001","01111110101010011000101100001","00101000100111011100101011111","10100010010000011111110100101","11101100011000000011101110101","11011110001010111000000001000","11111101110100010111110010110","11001010111001110101111001001","11011001010011100001001111100","11101011110011001101111111110","00000000110001110000100011000","11111110101011010011101011000","10000010100011001111100010001","10111010111101001001111111010","10111010100100111110110100001","10111010011000110101010110111","10000010010111110000011101101","11111110101111111001100011000"]}]};</script>
+<script>
+(() => {
+  const { groups, links } = window.ZWD;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+  };
+
+  /* ---------- theme ---------- */
+  const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : darkQuery.matches;
+  const saved = store.get('zwd-theme');
+  if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+  $('#themeBtn').addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    store.set('zwd-theme', root.dataset.theme);
+  });
+
+  /* ---------- toast and copy ---------- */
+  const toast = $('#toast');
+  let toastTimer;
+  function say(msg) {
+    // an open modal dialog sits above everything, so the toast moves inside it
+    const open = $('dialog[open]');
+    (open || document.body).appendChild(toast);
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+  function copy(text, done, onFail) {
+    const fail = () => { onFail(); say('Copying is blocked here. The text is selected, so copy it by hand.'); };
+    if (!navigator.clipboard) return fail();
+    navigator.clipboard.writeText(text).then(() => say(done), fail);
+  }
+
+  /* ---------- QR dialog ---------- */
+  const qr = $('#qr');
+  function showQR(i) {
+    const l = links[i], rows = l.qr, n = rows.length, q = 4;
+    let d = '';
+    rows.forEach((row, y) => {
+      for (let x = 0; x < n; x++) if (row[x] === '1') d += `M${x + q} ${y + q}h1v1h-1z`;
+    });
+    $('#qrBox').innerHTML = `<svg viewBox="0 0 ${n + q * 2} ${n + q * 2}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#ffffff"/><path d="${d}" fill="#070a17"/></svg>`;
+    $('#qrTitle').textContent = l.name;
+    $('#qrUrl').value = l.url;
+    $('#qrOpen').href = l.url;
+    qr.dataset.i = i;
+    if (!qr.open) qr.showModal();
+  }
+  const selectUrl = () => { const f = $('#qrUrl'); f.focus(); f.select(); };
+  function copyLink(i) {
+    copy(links[i].url, `${links[i].name} link copied`, () => { showQR(i); selectUrl(); });
+  }
+  $('#qrCopy').addEventListener('click', () => copy($('#qrUrl').value, 'Link copied', selectUrl));
+
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-copy]');
+    if (c) return copyLink(+c.dataset.copy);
+    const s = e.target.closest('[data-qr]');
+    if (s) return showQR(+s.dataset.qr);
+    if (e.target.closest('[data-close]')) return e.target.closest('dialog').close();
+    if (e.target.tagName === 'DIALOG') e.target.close();
+  });
+
+  $('#copyAll').addEventListener('click', () => {
+    const text = 'Zero White Dreams\n\n' + groups.map(g =>
+      g.title + '\n' + links.filter(l => l.group === g.key).map(l => `${l.name}: ${l.url}`).join('\n')
+    ).join('\n\n');
+    copy(text, `All ${links.length} links copied`, () => {
+      $('#alltext').value = text;
+      $('#all').showModal();
+      $('#alltext').select();
+    });
+  });
+
+  /* ---------- search palette ---------- */
+  const palette = $('#palette'), input = $('#q'), list = $('#results');
+  let hits = [], at = 0;
+  const hay = links.map(l => {
+    const g = groups.find(g => g.key === l.group);
+    return `${l.name} ${l.desc} ${l.url} ${g.word} ${g.title}`.toLowerCase();
+  });
+  const subseq = (needle, text) => {
+    let i = 0;
+    for (const ch of text) if (ch === needle[i]) i++;
+    return i === needle.length;
+  };
+  function search(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) return links.map((_, i) => i);
+    const words = q.split(/\s+/);
+    const scored = [];
+    links.forEach((l, i) => {
+      const name = l.name.toLowerCase();
+      let score = 0;
+      if (name.startsWith(q)) score = 4;
+      else if (name.includes(q)) score = 3;
+      else if (words.every(w => hay[i].includes(w))) score = 2;
+      else if (q.length > 2 && subseq(q.replace(/\s/g, ''), name.replace(/\s/g, ''))) score = 1;
+      if (score) scored.push([score, i]);
+    });
+    // loose letter matching is only a fallback for typos
+    const strong = scored.filter(s => s[0] > 1);
+    return (strong.length ? strong : scored).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(s => s[1]);
+  }
+  function mark() {
+    $$('a', list).forEach((a, k) => {
+      a.classList.toggle('on', k === at);
+      a.setAttribute('aria-selected', k === at);
+      if (k === at) { input.setAttribute('aria-activedescendant', a.id); a.scrollIntoView({ block: 'nearest' }); }
+    });
+  }
+  function render() {
+    hits = search(input.value);
+    at = 0;
+    input.removeAttribute('aria-activedescendant');
+    list.innerHTML = hits.length ? hits.map(i => {
+      const l = links[i];
+      return `<li role="presentation"><a id="r${i}" role="option" href="${l.url}" target="_blank" rel="noopener noreferrer" style="--gem:var(--${l.group})"><span class="seal">${l.mono}</span><span><b>${l.name}</b><small>${l.desc}</small></span></a></li>`;
+    }).join('') : '<li class="empty">Nothing matches. Try “games”, “code” or “chat”.</li>';
+    mark();
+  }
+  function openPalette() {
+    if ($('dialog[open]')) return;
+    input.value = '';
+    palette.showModal();
+    render();
+    input.focus();
+  }
+  $$('[data-search]').forEach(b => b.addEventListener('click', openPalette));
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (hits.length) { at = (at + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; mark(); }
+    } else if (e.key === 'Enter' && hits.length) {
+      e.preventDefault();
+      $$('a', list)[at].click();
+    }
+  });
+  list.addEventListener('pointermove', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    const k = $$('a', list).indexOf(a);
+    if (k !== at) { at = k; mark(); }
+  });
+  list.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() => palette.close(), 0); });
+  document.addEventListener('keydown', e => {
+    const typing = /INPUT|TEXTAREA/.test(e.target.tagName);
+    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) {
+      e.preventDefault();
+      openPalette();
+    }
+  });
+
+  /* ---------- card sheen and current section ---------- */
+  $$('.card').forEach(card => card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }));
+  const navLinks = $$('nav a');
+  function spy() {
+    let current = '';
+    $$('.hall').forEach(h => { if (h.getBoundingClientRect().top < innerHeight * .42) current = h.id; });
+    navLinks.forEach(a => a.setAttribute('aria-current', a.hash === '#' + current));
+  }
+  addEventListener('scroll', spy, { passive: true });
+  spy();
+
+  /* ---------- the sky: one star per link, one constellation per section ---------- */
+  const canvas = $('#sky'), ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const rotX = (p, a) => [p[0], p[1] * Math.cos(a) - p[2] * Math.sin(a), p[1] * Math.sin(a) + p[2] * Math.cos(a)];
+  const rotY = (p, a) => [p[0] * Math.cos(a) + p[2] * Math.sin(a), p[1], -p[0] * Math.sin(a) + p[2] * Math.cos(a)];
+  const rotZ = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a), p[2]];
+  const norm = p => { const m = Math.hypot(...p) || 1; return p.map(v => v / m); };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  let seed = 21;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // six constellations sit on the points of a tilted octahedron, so they never overlap
+  const axes = [[0, 0, 1], [1, 0, 0], [0, 1, 0], [0, -1, 0], [-1, 0, 0], [0, 0, -1]];
+  const centers = axes.map(p => rotZ(rotY(rotX(p, .5), .55), .42));
+  const stars = [];
+  const clusters = groups.map((g, gi) => {
+    const c = centers[gi];
+    const u = norm(cross(c, Math.abs(c[1]) > .9 ? [1, 0, 0] : [0, 1, 0]));
+    const v = cross(c, u);
+    const mine = links.map((l, i) => [l, i]).filter(([l]) => l.group === g.key);
+    const n = mine.length;
+    const ids = mine.map(([, i], k) => {
+      const a = k / n * Math.PI * 2 + gi * .9;
+      const r = n === 1 ? 0 : (n === 2 ? .23 : .22 + n * .017) * (.85 + rand() * .3);
+      const p = norm(c.map((x, j) => x + (u[j] * Math.cos(a) + v[j] * Math.sin(a)) * r));
+      const depth = .96 + rand() * .1;
+      stars[i] = { p: p.map(x => x * depth), phase: rand() * 6.28, i, group: g.key };
+      return i;
+    });
+    return { key: g.key, word: g.word, c, ids };
+  });
+  const dust = Array.from({ length: 260 }, () => {
+    const z = rand() * 2 - 1, a = rand() * Math.PI * 2, s = Math.sqrt(1 - z * z), r = 1.05 + rand() * .45;
+    return [s * Math.cos(a) * r, z * r, s * Math.sin(a) * r, .4 + rand() * 1.1];
+  });
+  const ring = (tx, tz, r) => Array.from({ length: 145 }, (_, k) => {
+    const a = k / 144 * Math.PI * 2;
+    return rotZ(rotX([Math.cos(a) * r, 0, Math.sin(a) * r], tx), tz);
+  });
+  const rings = [ring(0, 0, 1.14), ring(1.15, .5, 1.04), ring(-.6, -.95, .93)];
+
+  let colors = {}, W = 0, dpr = 1;
+  function readColors() {
+    const s = getComputedStyle(root);
+    const get = k => s.getPropertyValue('--' + k).trim();
+    colors = { ink: get('ink'), muted: get('muted'), gold: get('gold'), bg: get('bg'), bg2: get('bg2'), dark: isDark() };
+    groups.forEach(g => colors[g.key] = get(g.key));
+  }
+
+  let yaw = 0, pitch = 0, velocity = 0, target = null, pauseUntil = 0;
+  let selected = 0, hover = -1, down = null, screen = [], born = null, clock = 0;
+
+  const aim = c => {
+    const ty = Math.atan2(-c[0], c[2]);
+    const tp = Math.atan2(c[1], Math.hypot(c[0], c[2]));
+    return { yaw: yaw + Math.atan2(Math.sin(ty - yaw), Math.cos(ty - yaw)), pitch: tp };
+  };
+  { const first = aim(clusters[0].c); yaw = first.yaw + .22; pitch = first.pitch * .55; }
+
+  function draw() {
+    if (!W) return;
+    const t = born === null || reduced ? 1 : Math.min(1, (clock - born) / 1700);
+    const grow = .25 + .75 * (1 - Math.pow(1 - t, 3));   // the sky unfolds from zero
+    const mid = W / 2, R = W * .355;
+    const project = (p, k = 1) => {
+      const q = rotX(rotY(p, yaw), pitch);
+      const s = 3.6 / (3.6 - q[2]);
+      return { x: mid + q[0] * R * s * k, y: mid + q[1] * R * s * k, z: q[2], s };
+    };
+    const alpha = z => Math.max(.16, Math.min(1, .62 + z * .48));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, W);
+
+    // dust
+    ctx.fillStyle = colors.muted;
+    dust.forEach(d => {
+      const q = project(d, grow);
+      ctx.globalAlpha = .12 + Math.max(0, q.z + 1) * .17;
+      ctx.beginPath(); ctx.arc(q.x, q.y, d[3] * q.s * .7, 0, 7); ctx.fill();
+    });
+
+    // armillary rings with engraved ticks
+    ctx.strokeStyle = colors.gold; ctx.lineWidth = .8;
+    rings.forEach((pts, ri) => {
+      const pr = pts.map(p => project(p, grow));
+      for (let k = 1; k < pr.length; k++) {
+        ctx.globalAlpha = .08 + Math.max(0, pr[k].z + 1) * .18;
+        ctx.beginPath(); ctx.moveTo(pr[k - 1].x, pr[k - 1].y); ctx.lineTo(pr[k].x, pr[k].y); ctx.stroke();
+        if (ri === 0 && k % 3 === 0) {
+          const o = project(pts[k].map(v => v * (k % 12 === 0 ? 1.055 : 1.028)), grow);
+          ctx.beginPath(); ctx.moveTo(pr[k].x, pr[k].y); ctx.lineTo(o.x, o.y); ctx.stroke();
+        }
+      }
+    });
+
+    // the zero at the centre
+    ctx.globalAlpha = .9; ctx.strokeStyle = colors.gold; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.ellipse(mid, mid, R * .075, R * .105, 0, 0, 7); ctx.stroke();
+    ctx.globalAlpha = .45; ctx.lineWidth = .7;
+    ctx.beginPath(); ctx.ellipse(mid, mid, R * .05, R * .088, .32, 0, 7); ctx.stroke();
+
+    screen = stars.map(st => ({ ...project(st.p, grow), st }));
+    const activeKey = stars[selected].group;
+
+    clusters.forEach(cl => {
+      const col = colors[cl.key], lit = cl.key === activeKey;
+      const head = project(cl.c, grow);
+      // thread from zero
+      ctx.strokeStyle = col; ctx.lineWidth = .7; ctx.setLineDash([2, 5]);
+      ctx.globalAlpha = alpha(head.z) * .38;
+      const len = Math.hypot(head.x - mid, head.y - mid);
+      if (len > R * .13) {
+        const a = Math.atan2(head.y - mid, head.x - mid);
+        ctx.beginPath(); ctx.moveTo(mid + Math.cos(a) * R * .12, mid + Math.sin(a) * R * .12); ctx.lineTo(head.x, head.y); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      // constellation lines
+      ctx.lineWidth = lit ? 1.4 : .9;
+      cl.ids.forEach((id, k) => {
+        if (!k) return;
+        const a = screen[cl.ids[k - 1]], b = screen[id];
+        ctx.globalAlpha = alpha((a.z + b.z) / 2) * (lit ? .85 : .5);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      });
+    });
+
+    // stars, back to front
+    [...screen].sort((a, b) => a.z - b.z).forEach(q => {
+      const { st } = q, col = colors[st.group];
+      const on = st.i === selected, over = st.i === hover;
+      const twinkle = reduced ? 1 : 1 + Math.sin(clock / 700 + st.phase) * .12;
+      const r = Math.max(2.4, W * .0078) * q.s * twinkle * (on || over ? 1.45 : 1);
+      const a = alpha(q.z);
+      const glow = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 5);
+      glow.addColorStop(0, col); glow.addColorStop(1, col + '00');
+      ctx.globalAlpha = a * (colors.dark ? .5 : .26); ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(q.x, q.y, r * 5, 0, 7); ctx.fill();
+      // four-point star
+      ctx.globalAlpha = a; ctx.fillStyle = col;
+      const big = r * 3.1, small = r * .5;
+      ctx.beginPath();
+      ctx.moveTo(q.x, q.y - big);
+      ctx.quadraticCurveTo(q.x + small * .45, q.y - small * .45, q.x + big, q.y);
+      ctx.quadraticCurveTo(q.x + small * .45, q.y + small * .45, q.x, q.y + big);
+      ctx.quadraticCurveTo(q.x - small * .45, q.y + small * .45, q.x - big, q.y);
+      ctx.quadraticCurveTo(q.x - small * .45, q.y - small * .45, q.x, q.y - big);
+      ctx.fill();
+      ctx.beginPath(); ctx.arc(q.x, q.y, r * .85, 0, 7); ctx.fill();
+      ctx.fillStyle = colors.dark ? '#ffffff' : colors.bg2;
+      ctx.beginPath(); ctx.arc(q.x, q.y, r * .38, 0, 7); ctx.fill();
+      if (on) {
+        ctx.strokeStyle = colors.gold; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(q.x, q.y, r * 3.6 + (reduced ? 0 : Math.sin(clock / 380) * 1.6), 0, 7); ctx.stroke();
+      }
+    });
+
+    // constellation names, pushed outward from the zero
+    const size = Math.max(14, W * .029);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.font = `italic 500 ${size}px "Bodoni Moda", Didot, Georgia, serif`;
+    clusters.forEach(cl => {
+      const pts = cl.ids.map(i => screen[i]);
+      const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+      const cy = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+      const z = pts.reduce((s, p) => s + p.z, 0) / pts.length;
+      if (z < -.35) return;
+      const y = cy < mid ? Math.min(...pts.map(p => p.y)) - size * 1.35 : Math.max(...pts.map(p => p.y)) + size * 1.35;
+      const half = ctx.measureText(cl.word).width / 2 + 4;
+      const x = Math.max(half, Math.min(W - half, cx));
+      const yy = Math.max(size, Math.min(W - size, y));
+      ctx.globalAlpha = Math.min(1, (z + .35) * 1.5);
+      ctx.strokeStyle = colors.bg; ctx.lineWidth = 4; ctx.strokeText(cl.word, x, yy);
+      ctx.fillStyle = colors.ink; ctx.fillText(cl.word, x, yy);
+    });
+
+    // name tag for the star under the pointer
+    if (hover > -1) {
+      const q = screen[hover], text = links[hover].name;
+      ctx.font = `500 13.5px Jost, system-ui, sans-serif`;
+      const w = ctx.measureText(text).width + 24;
+      const x = Math.max(4, Math.min(W - w - 4, q.x - w / 2));
+      const y = q.y > 70 ? q.y - 48 : q.y + 22;
+      ctx.globalAlpha = .97; ctx.fillStyle = colors.ink;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, w, 28, 14); else ctx.rect(x, y, w, 28);
+      ctx.fill();
+      ctx.fillStyle = colors.bg; ctx.fillText(text, x + w / 2, y + 15);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* the card under the sky always shows the chosen star */
+  function choose(i) {
+    selected = i;
+    const l = links[i], panel = $('#chosen');
+    panel.style.setProperty('--gem', `var(--${l.group})`);
+    $('#cSeal').textContent = l.mono;
+    $('#cName').textContent = l.name;
+    $('#cDesc').textContent = l.desc;
+    $('#cOpen').href = l.url;
+    $('#cOpen').setAttribute('aria-label', `Open ${l.name} (new tab)`);
+    $('#cCopy').dataset.copy = i;
+    $('#cQr').dataset.qr = i;
+    $$('.legend button').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === l.group));
+    draw();
+  }
+  function flyTo(c) {
+    target = aim(c);
+    velocity = 0;
+    pauseUntil = performance.now() + 7000;
+    if (reduced) { yaw = target.yaw; pitch = target.pitch; target = null; draw(); }
+  }
+  $$('.legend button').forEach(b => b.addEventListener('click', () => {
+    const cl = clusters.find(c => c.key === b.dataset.go);
+    flyTo(cl.c);
+    choose(cl.ids[0]);
+  }));
+  $('#next').addEventListener('click', () => {
+    const i = (selected + 1) % links.length;
+    flyTo(norm(stars[i].p));
+    choose(i);
+  });
+
+  const pick = e => {
+    const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const reach = e.pointerType === 'touch' ? 28 : 20;
+    let best = -1, score = Infinity;
+    screen.forEach(q => {
+      const d = Math.hypot(q.x - x, q.y - y), s = d - q.z * 7;   // nearer stars win ties
+      if (d < reach && s < score) { score = s; best = q.st.i; }
+    });
+    return best;
+  };
+  canvas.addEventListener('pointerdown', e => {
+    down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: 0 };
+    target = null; velocity = 0;
+    canvas.setPointerCapture(e.pointerId);
+    canvas.classList.add('drag');
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (down) {
+      const dx = e.clientX - down.lx, dy = e.clientY - down.ly;
+      down.lx = e.clientX; down.ly = e.clientY;
+      down.moved = Math.max(down.moved, Math.hypot(e.clientX - down.x, e.clientY - down.y));
+      yaw += dx * .0065; velocity = dx * .0065;
+      pitch = Math.max(-1.25, Math.min(1.25, pitch - dy * .0045));
+      hover = -1;
+    } else {
+      hover = pick(e);
+      canvas.classList.toggle('hot', hover > -1);
+    }
+    if (reduced) draw();
+  });
+  const release = e => {
+    if (!down) return;
+    if (e.type === 'pointerup' && down.moved < 7) {
+      const i = pick(e);
+      if (i > -1) { choose(i); pauseUntil = performance.now() + 7000; }
+    }
+    down = null;
+    pauseUntil = Math.max(pauseUntil, performance.now() + 1500);
+    canvas.classList.remove('drag');
+    draw();
+  };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('pointerleave', () => { hover = -1; canvas.classList.remove('hot'); if (reduced) draw(); });
+  canvas.addEventListener('keydown', e => {
+    const step = { ArrowLeft: [-.25, 0], ArrowRight: [.25, 0], ArrowUp: [0, .18], ArrowDown: [0, -.18] }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    target = null; yaw += step[0];
+    pitch = Math.max(-1.25, Math.min(1.25, pitch + step[1]));
+    pauseUntil = performance.now() + 5000;
+    draw();
+  });
+
+  function resize() {
+    W = canvas.clientWidth;
+    dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.width = canvas.height = Math.round(W * dpr);
+    draw();
+  }
+  new ResizeObserver(resize).observe(canvas);
+  new MutationObserver(() => { readColors(); draw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  darkQuery.addEventListener('change', () => { readColors(); draw(); });
+  document.fonts?.ready.then(draw);
+
+  let visible = true, last = 0;
+  // several changes can arrive in one batch, so only the newest one counts
+  new IntersectionObserver(entries => visible = entries[entries.length - 1].isIntersecting).observe(canvas);
+  function frame(now) {
+    const step = Math.min(3, last ? (now - last) / 16.67 : 1);
+    last = now; clock = now;
+    if (born === null) born = now;
+    if (visible) {
+      if (target) {
+        const k = 1 - Math.pow(.92, step);
+        yaw += (target.yaw - yaw) * k; pitch += (target.pitch - pitch) * k;
+        if (Math.abs(target.yaw - yaw) + Math.abs(target.pitch - pitch) < .004) target = null;
+      } else if (!down) {
+        yaw += velocity * step; velocity *= Math.pow(.94, step);
+        if (hover < 0 && now > pauseUntil) yaw += .0017 * step;
+      }
+      draw();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  readColors();
+  choose(0);
+  resize();
+  if (!reduced) requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
